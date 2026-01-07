@@ -1,0 +1,77 @@
+# GenomeCircuits Default Configuration
+# =====================================
+
+# Global settings
+seed: 42
+output_dir: "./outputs"
+experiment_name: "default"
+target_layers: [6, 12, 18]
+
+# Backbone model configuration
+backbone:
+  model_name: "InstaDeepAI/nucleotide-transformer-500m-1000g"
+  device: "cuda"
+  dtype: "float16"
+  max_length: 1024
+  use_gradient_checkpointing: false
+
+# Sparse Autoencoder configuration
+sae:
+  input_dim: 768
+  expansion_factor: 8
+  hidden_dim: null  # Auto-computed: input_dim * expansion_factor = 6144
+  sparsity_type: "topk"
+  k: 48
+  l1_coef: 0.001
+  tied_weights: false
+  normalize_decoder: true
+
+# SAE training configuration
+sae_trainer:
+  learning_rate: 0.0001
+  batch_size: 2048
+  num_epochs: 10
+  warmup_steps: 1000
+  weight_decay: 0.0
+  grad_clip: 1.0
+  log_interval: 100
+  eval_interval: 1000
+  save_interval: 5000
+  use_wandb: true
+  wandb_project: "genomecircuits-sae"
+
+# Circuit discovery configuration
+circuit:
+  correlation_threshold: 0.3
+  min_activation_frequency: 0.01
+  max_circuit_depth: 3
+  intervention_batch_size: 64
+  num_intervention_samples: 1000
+
+# Multi-modal alignment configuration
+alignment:
+  probe_hidden_dim: 256
+  probe_num_layers: 2
+  probe_dropout: 0.1
+  atac_bin_size: 100
+  chip_bin_size: 100
+  motif_min_length: 6
+  motif_max_length: 20
+
+# Explanation agent configuration
+agent:
+  llm_model: "gpt-4"
+  temperature: 0.7
+  max_tokens: 2048
+  num_examples_per_feature: 10
+  include_motif_analysis: true
+  include_probe_scores: true
+
+# Data loading configuration
+data:
+  data_dir: "./data"
+  cache_dir: "./cache"
+  num_workers: 4
+  prefetch_factor: 2
+  seq_length: 1024
+  stride: 512
