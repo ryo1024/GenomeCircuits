@@ -18,7 +18,6 @@ GenomeCircuits is designed for:
 
 GenomeCircuits is the first tool to apply **circuit-level** interpretability (from LLM research) to genomic language models. Unlike motif-finding tools, it reveals:
 - How features interact through attention mechanisms
-- Regulatory grammar (motif spacing, orientation, ordering)
 - Multi-layer processing pathways
 - Connections to functional genomic data
 
@@ -149,7 +148,6 @@ Check these metrics:
 Supported out-of-the-box:
 - **ATAC-seq**: Chromatin accessibility (binary or signal)
 - **ChIP-seq**: Transcription factor binding (binary peaks)
-- **Gene expression**: RNA-seq, microarray (continuous values)
 
 Custom signals can be added with minimal code.
 

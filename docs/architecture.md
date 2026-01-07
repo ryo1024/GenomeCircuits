@@ -123,24 +123,7 @@ Target Feature (layer L')
    - Measure effect on target feature activation
    - Compute effect size with statistical significance
 
-### 4. Grammar Tests (`genomecircuits/circuits/grammar.py`)
-
-Tests whether circuits encode regulatory grammar (spacing, orientation, order).
-
-**Test Types:**
-| Test | Description | Output |
-|------|-------------|--------|
-| `spacing_sensitivity` | Feature activation vs motif distance | Curve |
-| `orientation_sensitivity` | Forward/reverse/both strand effects | Dict |
-| `order_sensitivity` | Motif ordering effects | Matrix |
-
-**Synthetic Sequence Generation:**
-```python
-# Generate sequences with controlled grammar
-sequence = background + motif_A + spacer(d) + motif_B
-```
-
-### 5. Multi-Modal Alignment (`genomecircuits/alignment/multimodal.py`)
+### 4. Multi-Modal Alignment (`genomecircuits/alignment/multimodal.py`)
 
 Grounds features in functional genomic data.
 
@@ -158,9 +141,8 @@ features → Linear → ReLU → Dropout → Linear → sigmoid → prediction
 |----------|------|--------|
 | ATAC-seq | Peak presence | AUROC, AUPRC |
 | ChIP-seq | TF binding | AUROC, AUPRC |
-| Expression | Activity level | Spearman |
 
-### 6. Motif Analysis (`genomecircuits/alignment/motif.py`)
+### 5. Motif Analysis (`genomecircuits/alignment/motif.py`)
 
 Extracts and characterizes motifs from feature activations.
 
@@ -175,7 +157,7 @@ Extracts and characterizes motifs from feature activations.
 - JASPAR (transcription factors)
 - HOCOMOCO (human/mouse TFs)
 
-### 7. Explanation Agent (`genomecircuits/agents/explainer.py`)
+### 6. Explanation Agent (`genomecircuits/agents/explainer.py`)
 
 LLM-powered biological interpretation.
 
@@ -190,7 +172,6 @@ class FeatureReport:
     motif_matches: List[MotifMatch]
     multimodal_associations: AssociationTable
     intervention_effects: InterventionResult
-    grammar_tests: GrammarReport
 ```
 
 **Output Schema:**
@@ -236,7 +217,7 @@ class FeatureReport:
 2a. Circuit Discovery              2b. Feature Analysis
     - Correlation                      - Top sequences
     - Interventions                    - K-mer enrichment
-    - Grammar tests                    - Motif matching
+                                       - Motif matching
         │                                 │
         └─────────────────────────────────┘
                         │
@@ -297,7 +278,6 @@ genomecircuits/
 │   └── probes.py         # Multi-modal probes
 ├── circuits/
 │   ├── discovery.py      # Circuit detection
-│   ├── grammar.py        # Grammar tests
 │   └── interventions.py  # Causal interventions
 ├── alignment/
 │   ├── multimodal.py     # Feature-assay alignment

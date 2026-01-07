@@ -1,6 +1,6 @@
 # Multi-Modal Alignment Tutorial
 
-This tutorial covers aligning SAE features with biological signals - ATAC-seq chromatin accessibility, ChIP-seq transcription factor binding, and gene expression data.
+This tutorial covers aligning SAE features with biological signals - ATAC-seq chromatin accessibility and ChIP-seq transcription factor binding.
 
 ## Overview
 
@@ -34,7 +34,7 @@ print(f"ChIP probe AUROC: {results['chip'].probe_metrics.auroc:.3f}")
 You need:
 1. **Trained SAE** (see [SAE Training Tutorial](train_sae.md))
 2. **Model activations** for your sequences
-3. **Biological labels** (ATAC peaks, ChIP peaks, expression levels)
+3. **Biological labels** (ATAC peaks, ChIP peaks)
 
 ```python
 from genomecircuits.models.backbone import DNABackbone
@@ -109,26 +109,6 @@ print(f"  Top correlated features: {chip_result.top_features[:5]}")
 # Check feature correlations
 for alignment in chip_result.feature_alignments[:5]:
     print(f"  Feature {alignment.feature_idx}: r={alignment.correlation:.3f}")
-```
-
-### Step 4: Align with Expression
-
-For expression data (continuous values):
-
-```python
-# Expression values (e.g., log TPM)
-expression = torch.tensor([2.3, 0.1, 5.2, ...])
-
-# Align with expression
-expr_result = aligner.align_with_expression(
-    activations=activations,
-    expression=expression,
-    train_probe=True,
-)
-
-print(f"Expression Alignment:")
-print(f"  MSE: {expr_result.probe_metrics.mse:.4f}")
-print(f"  R2: {expr_result.probe_metrics.r2:.3f}")
 ```
 
 ### Step 5: Identify Important Features

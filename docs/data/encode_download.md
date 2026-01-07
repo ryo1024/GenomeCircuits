@@ -6,7 +6,7 @@ This guide explains how to download ATAC-seq, ChIP-seq, and other data from the 
 
 The ENCODE (Encyclopedia of DNA Elements) portal provides standardized genomic data:
 - URL: https://www.encodeproject.org/
-- Data types: ATAC-seq, ChIP-seq, RNA-seq, Hi-C, etc.
+- Data types: ATAC-seq, ChIP-seq, etc.
 - File formats: BED, bigWig, BAM, FASTQ
 
 ## Finding Data Files

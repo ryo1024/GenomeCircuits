@@ -6,13 +6,13 @@ GenomeCircuits is a Python library for mechanistic interpretability of DNA langu
 
 ## Motivation
 
-Current genomic language model (gLM) interpretability methods primarily recover motif-like features but stop short of explaining *mechanisms*: how motifs interact, how regulatory grammar is encoded, and how sequence representations connect to functional genomic readouts.
+Current genomic language model (gLM) interpretability methods primarily recover motif-like features but stop short of explaining *mechanisms*: how motifs interact and how sequence representations connect to functional genomic readouts.
 
 GenomeCircuits addresses this gap by providing:
 
 1. **Sparse Feature Extraction** - Extract interpretable, monosemantic features using Sparse Autoencoders (SAEs)
-2. **Circuit Discovery** - Identify feature → attention → feature pathways that encode regulatory grammar
-3. **Multi-Modal Grounding** - Align features with ATAC-seq, ChIP-seq, and expression data
+2. **Circuit Discovery** - Identify feature → attention → feature pathways through the model
+3. **Multi-Modal Grounding** - Align features with ATAC-seq and ChIP-seq data
 4. **Automated Explanations** - Generate biological hypotheses via LLM agents
 
 ## Features
@@ -20,8 +20,7 @@ GenomeCircuits addresses this gap by providing:
 - **DNA Backbone Wrapper**: Unified interface for Nucleotide Transformer, DNABERT-2, and other HuggingFace models with activation hooking
 - **Sparse Autoencoders**: TopK and L1 sparsity, tied/untied weights, dead neuron resampling
 - **Circuit Discovery**: Correlation-based detection with intervention validation
-- **Grammar Testing**: Sensitivity analysis for motif spacing, orientation, and ordering
-- **Multi-Modal Probes**: Linear and MLP probes for ATAC/ChIP/expression prediction
+- **Multi-Modal Probes**: Linear and MLP probes for ATAC-seq and ChIP-seq prediction
 - **Motif Analysis**: K-mer enrichment, sequence logos, JASPAR/HOCOMOCO matching
 - **Explanation Agent**: LLM-powered biological hypothesis generation
 

@@ -111,7 +111,6 @@ explanation = agent.explain_feature(
     feature_motif=motif,
     atac_correlation=atac_corr,
     chip_correlation=chip_corr,
-    expression_correlation=0.0,
 )
 
 print(f"Feature {explanation.feature_idx}")
@@ -261,7 +260,6 @@ from genomecircuits.agents.prompts import (
 promoter_prompt = PROMOTER_ANALYSIS_PROMPT.format(
     motif="TATAAA",
     position="-30 bp",
-    expression_corr=0.65,
 )
 ```
 
@@ -342,7 +340,6 @@ explanation = agent.explain_feature(
     feature_motif=motif,  # Include motif analysis
     atac_correlation=atac_corr,  # Include all correlations
     chip_correlation=chip_corr,
-    expression_correlation=expr_corr,
 )
 ```
 

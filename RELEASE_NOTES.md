@@ -9,7 +9,7 @@ We're excited to announce the initial release of **GenomeCircuits** - a Python l
 GenomeCircuits enables mechanistic understanding of DNA language models by:
 - Extracting interpretable features with Sparse Autoencoders
 - Discovering regulatory circuits through attention analysis
-- Grounding features in biological signals (ATAC-seq, ChIP-seq, expression)
+- Grounding features in biological signals (ATAC-seq, ChIP-seq)
 - Generating biological explanations with LLM agents
 
 ### Key Features
@@ -36,7 +36,6 @@ GenomeCircuits enables mechanistic understanding of DNA language models by:
 #### 🧪 Multi-Modal Alignment
 - ATAC-seq chromatin accessibility probes
 - ChIP-seq transcription factor binding probes
-- Gene expression prediction
 - Linear, MLP, and Attention probe architectures
 - Feature importance ranking
 

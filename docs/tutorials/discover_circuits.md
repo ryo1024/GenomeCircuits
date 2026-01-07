@@ -7,7 +7,6 @@ This tutorial covers discovering feature circuits - pathways that connect featur
 Circuits are multi-layer pathways: **source feature** (early layer) → **attention heads** → **target feature** (later layer). They capture how the model routes information about DNA sequence patterns.
 
 **Why circuits matter:**
-- Reveal regulatory grammar (motif interactions)
 - Show information flow through the model
 - Enable targeted interventions
 - Generate biological hypotheses
@@ -257,24 +256,6 @@ print(f"Steering effect: {result.effect_size:.4f}")
 
 ## Analyzing Circuit Biology
 
-### Connect Circuits to Grammar
-
-```python
-from genomecircuits.circuits.grammar import GrammarTester
-
-# Test if circuit features respect grammar rules
-grammar_tester = GrammarTester(sae=saes[12])
-
-# Test spacing sensitivity for a circuit input feature
-spacing_result = grammar_tester.spacing_sensitivity(
-    motif_a="GATA",
-    motif_b="TAL1",
-    feature_idx=circuits[0].input_features[0],
-)
-
-print(f"Spacing sensitivity: {spacing_result}")
-```
-
 ### Connect Circuits to Biological Signals
 
 ```python
@@ -395,8 +376,7 @@ for circuit in circuits:
 
 After discovering circuits:
 
-1. **Analyze grammar**: Use `GrammarTester` to understand motif interactions
-2. **Align with biology**: Use `MultiModalAligner` to connect to ATAC/ChIP signals
-3. **Generate explanations**: Use `ExplainerAgent` for biological interpretation
+1. **Align with biology**: Use `MultiModalAligner` to connect to ATAC/ChIP signals
+2. **Generate explanations**: Use `ExplainerAgent` for biological interpretation
 
 See the [Multi-Modal Alignment Tutorial](alignment.md) for the next steps.

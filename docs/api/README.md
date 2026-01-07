@@ -76,7 +76,6 @@ genomecircuits/
 │   └── multigpu.py            # Multi-GPU utilities
 ├── circuits/
 │   ├── discovery.py           # Circuit discovery
-│   ├── grammar.py             # Grammar testing
 │   └── interventions.py       # Causal interventions
 ├── data/
 │   ├── loaders.py             # FASTA/BED loaders
@@ -115,7 +114,6 @@ Connect features to biological assays:
 
 - **ATAC-seq**: Chromatin accessibility
 - **ChIP-seq**: Transcription factor binding
-- **RNA-seq**: Gene expression
 - **Method**: Correlate feature activations with assay signals
 
 ### Motif Analysis
