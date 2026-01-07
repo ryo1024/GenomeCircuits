@@ -30,8 +30,8 @@ GenomeCircuits addresses this gap by providing:
 ### From Source (Recommended)
 
 ```bash
-git clone https://github.com/genomecircuits/genomecircuits.git
-cd genomecircuits
+git clone https://github.com/ryo1024/GenomeCircuits.git
+cd GenomeCircuits
 pip install -e .
 ```
 
@@ -185,9 +185,9 @@ If you use GenomeCircuits in your research, please cite:
 ```bibtex
 @software{genomecircuits2026,
   title={GenomeCircuits: Circuit-Level Interpretability for Genomic Language Models},
-  author={GenomeCircuits Team},
+  author={Ryo Yamamoto},
   year={2026},
-  url={https://github.com/genomecircuits/genomecircuits}
+  url={https://github.com/ryo1024/GenomeCircuits}
 }
 ```
 

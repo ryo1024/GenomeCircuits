@@ -197,10 +197,10 @@ If you use GenomeCircuits in your research, please cite:
 ```bibtex
 @software{genomecircuits2026,
   title={GenomeCircuits: Circuit-Level Interpretability for Genomic Language Models},
-  author={GenomeCircuits Team},
+  author={Ryo Yamamoto},
   year={2026},
   version={0.1.0},
-  url={https://github.com/genomecircuits/genomecircuits}
+  url={https://github.com/ryo1024/GenomeCircuits}
 }
 ```
 
